@@ -129,11 +129,26 @@
     .timeline .what { font-weight: 600; }
     .timeline .where { color: var(--muted); font-size: 0.92rem; }
 
+    h3.group {
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--accent); margin: 2rem 0 0.3rem;
+    }
+    h3.group:first-of-type { margin-top: 0.4rem; }
+    .group-note { color: var(--muted); font-size: 0.85rem; font-style: italic; margin: 0 0 0.2rem; }
+
     .notes { list-style: none; }
-    .notes li { padding: 0.9rem 0; border-bottom: 1px dashed var(--line); }
-    .notes li:last-child { border-bottom: none; }
-    .note-title { font-weight: 600; color: var(--ink); }
+    .notes + .notes, .list-note + .notes { margin-top: 0.2rem; }
+    .notes + .notes { margin-top: 1.1rem; }
+    .list-note { color: var(--muted); font-size: 0.92rem; font-style: italic; margin: 1.1rem 0 0.1rem; }
+    .list-note:first-of-type { margin-top: 0; }
+    .notes li { padding: 0.22rem 0 0.22rem 1.1rem; position: relative; line-height: 1.55; }
+    .notes li::before {
+      content: ""; position: absolute; left: 0; top: 0.78em;
+      width: 5px; height: 5px; border-radius: 50%; background: var(--accent);
+    }
+    .note-title { font-weight: 500; color: var(--ink); }
     .note-title:hover { color: var(--accent); }
+    .note-by { color: var(--muted); font-size: 0.88rem; margin-left: 0.4rem; white-space: nowrap; }
     .note-desc { color: var(--muted); font-size: 0.92rem; margin-top: 0.15rem; }
     .note-tag {
       display: inline-block; margin-left: 0.5rem; font-size: 0.7rem; font-weight: 600;
@@ -166,6 +181,7 @@
       background: var(--paper); transition: border-color 0.25s, color 0.25s;
     }
     .foot-links a:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; }
+    .foot-address { font-size: 0.82rem; color: var(--muted); margin-bottom: 0.6rem; }
     .foot-links svg { width: 16px; height: 16px; color: var(--accent); flex-shrink: 0; }
 
     @media (max-width: 860px) {
@@ -186,9 +202,8 @@
       <ul>
         <li><a href="#about">About</a></li>
         <li><a href="#research">Research</a></li>
-        <li><a href="#notes">Notes</a></li>
+        <li><a href="#notes">Miscellanea</a></li>
         <li><a href="#cv">CV</a></li>
-        <li><a href="#contact">Contact</a></li>
       </ul>
     </div>
   </nav>
@@ -283,14 +298,48 @@
       </section>
 
       <section id="notes">
-        <h2>Notes and Other Stuff</h2>
+        <h2>Miscellanea</h2>
+        <p class="list-note">Notes from lectures I gave:</p>
         <ul class="notes">
-          <!-- One <li> per note. Upload each PDF to the repo (e.g. in a notes/ folder) and link it. -->
           <li>
-            <a class="note-title" href="notes/your-note.pdf" target="_blank" rel="noopener">Title of your notes</a><span class="note-tag">PDF</span>
-            <div class="note-desc">One line on what these notes cover — a course, a reading seminar, a topic.</div>
+            <a class="note-title" href="documents/notes/Localization%20schemes%20Reading%20Seminar%20Notes.pdf" target="_blank" rel="noopener">Localization Schemes</a>
+          </li>
+          <li>
+            <a class="note-title" href="documents/notes/The%20Measure%20Problem.pdf" target="_blank" rel="noopener">The Measure Problem</a>
+          </li>
+          <li>
+            <a class="note-title" href="documents/notes/Notes%20on%20Group%20Theory.pdf" target="_blank" rel="noopener">Group Theory</a>
+          </li>
+          <li>
+            <a class="note-title" href="documents/notes/Liquid%20Vapor%20Equilibrium%20notes.pdf" target="_blank" rel="noopener">Liquid Vapor Equilibrium</a>
           </li>
         </ul>
+        <p class="list-note">Some incomplete assignment solutions:</p>
+        <ul class="notes">
+          <li>
+            <a class="note-title" href="documents/assignments/Probability%20Assignments.pdf" target="_blank" rel="noopener">Probability Assignments</a>
+          </li>
+          <li>
+            <a class="note-title" href="documents/assignments/Optimal%20Transport%20Assignments.pdf" target="_blank" rel="noopener">Optimal Transport Assignments</a>
+          </li>
+          <li>
+            <a class="note-title" href="documents/revuz%20yor/Chapter%204%20Stochastic%20Integration.pdf" target="_blank" rel="noopener">Revuz–Yor, Chapter IV: Stochastic Integration</a>
+          </li>
+        </ul>
+        <p class="list-note">Documents that interest me, translated by Claude:</p>
+        <ul class="notes">
+          <li>
+            <a class="note-title" href="documents/AI%20translated%20material/notes/Serre%20Finite%20Groups%20English%20Translation.pdf" target="_blank" rel="noopener">Finite Groups</a> <span class="note-by">J.-P. Serre</span>
+          </li>
+          <li>
+            <a class="note-title" href="documents/AI%20translated%20material/papers/Weyl_1925_Representation_of_Semisimple_Groups_I_EN.pdf" target="_blank" rel="noopener">Representation of Continuous Semisimple Groups by Linear Transformations. I</a> <span class="note-by">H. Weyl</span>
+          </li>
+          <li>
+            <a class="note-title" href="documents/AI%20translated%20material/papers/khintchine_kolmogorov_en.pdf" target="_blank" rel="noopener">On the Convergence of Series Whose Terms Are Determined by Chance</a> <span class="note-by">A. Khintchine, A. Kolmogorov</span>
+          </li>
+        </ul>
+        <!-- To add a document: upload it under documents/ on GitHub, copy an <li> block above,
+             and set href to its path (spaces become %20). -->
       </section>
 
       <section id="cv">
@@ -301,13 +350,6 @@
           View (PDF)</a>
       </section>
 
-      <section id="contact">
-        <h2>Contact</h2>
-        <p>
-          <strong>Email:</strong> <a href="mailto:rs_math2104@isibang.ac.in">rs_math2104@isibang.ac.in</a><br />
-          <strong>Address:</strong> Stat-Math Unit, Indian Statistical Institute, 8th Mile Mysore Road, Bangalore 560059, India
-        </p>
-      </section>
     </main>
   </div>
 
@@ -323,6 +365,7 @@
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>
         GitHub</a>
     </div>
+    <p class="foot-address">Stat-Math Unit, Indian Statistical Institute, 8th Mile Mysore Road, Bangalore 560059, India</p>
     © <span id="year"></span> Shubham Ovhal · Last updated December 2026
   </footer>
 
