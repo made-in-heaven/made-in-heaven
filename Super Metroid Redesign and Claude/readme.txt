@@ -1,6 +1,6 @@
 Super Metroid Redesign is a 2006 ROM Hack of Super Metroid by Drewseph.
 
-Here I am collecting all the interesting modifications and discoveries relating to Super Metroid Redesign.
+Here I am collecting my experimentations relating to Super Metroid Redesign.
 1)New Game+ ips and a patched file of SMR.
   ->The pause menu won't open while in Ceres station. I didn't bother with it because a run shouldn't require it.
   ->All beams are in the inventory along with Hyper Beam. Need ICE beam in Tourian so I added them all anyway.
