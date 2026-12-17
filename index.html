@@ -1,83 +1,367 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Your Name</title>
-<meta name="description" content="Personal homepage of Your Name.">
-<style>
-  :root {
-    --paper: #f7f8fa;
-    --ink: #1b2430;
-    --muted: #5b6675;
-    --accent: #1f4fd8;
-    --grid: #e3e7ee;
-  }
-  * { box-sizing: border-box; }
-  html { font-size: 18px; }
-  body {
-    margin: 0;
-    min-height: 100vh;
-    background-color: var(--paper);
-    background-image:
-      linear-gradient(var(--grid) 1px, transparent 1px),
-      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-    background-size: 32px 32px;
-    color: var(--ink);
-    font-family: Georgia, "Times New Roman", serif;
-    line-height: 1.6;
-  }
-  main {
-    max-width: 38rem;
-    margin: 0 auto;
-    padding: 4rem 1.5rem 3rem;
-  }
-  h1 {
-    font-size: 2.6rem;
-    line-height: 1.1;
-    margin: 0 0 0.5rem;
-    letter-spacing: -0.01em;
-  }
-  .tagline { color: var(--muted); margin: 0 0 2.5rem; font-style: italic; }
-  .formula {
-    background: var(--paper);
-    border-left: 3px solid var(--accent);
-    padding: 0.75rem 1rem;
-    margin: 0 0 2.5rem;
-    font-size: 1.3rem;
-  }
-  h2 { font-size: 1.1rem; margin: 2.25rem 0 0.5rem; }
-  p, ul { margin: 0 0 1rem; }
-  ul { padding-left: 1.2rem; }
-  a { color: var(--accent); text-underline-offset: 3px; }
-  a:hover { text-decoration-thickness: 2px; }
-  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-  footer { margin-top: 3rem; color: var(--muted); font-size: 0.85rem; }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shubham Ovhal — Probability &amp; SPDEs</title>
+  <meta name="description" content="Shubham Ovhal, research scholar in probability at the Stat-Math Unit, Indian Statistical Institute, Bangalore." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    window.MathJax = { tex: { inlineMath: [["$", "$"], ["\\(", "\\)"]] }, svg: { fontCache: "global" } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <style>
+    :root {
+      --bg: #faf8f4;
+      --paper: #ffffff;
+      --ink: #1d1a17;
+      --muted: #6b635a;
+      --line: #e7e0d5;
+      --accent: #8a5a2b;
+      --accent-soft: #f3ebe0;
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Inter", system-ui, -apple-system, sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body {
+      font-family: var(--sans); font-size: 16px;
+      color: var(--ink); background: var(--bg); line-height: 1.7;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    /* Top bar */
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(250, 248, 244, 0.88);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      max-width: 780px; margin: 0 auto; padding: 1rem 2rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .brand { font-family: var(--serif); font-size: 1.45rem; font-weight: 600; color: var(--ink); }
+    .brand:hover { text-decoration: none; }
+    nav ul { display: flex; gap: 1.8rem; list-style: none; }
+    nav ul a { color: var(--muted); font-size: 0.85rem; font-weight: 500; letter-spacing: 0.04em; }
+    nav ul a:hover, nav ul a.active { color: var(--accent); text-decoration: none; }
+
+    /* Layout */
+    .wrap {
+      max-width: 780px; margin: 0 auto; padding: 4rem 2rem 2rem;
+    }
+
+    /* Main */
+    main section { margin-bottom: 4.2rem; }
+    h2 {
+      font-family: var(--serif); font-weight: 600; font-size: 2rem;
+      margin-bottom: 1.3rem; display: flex; align-items: center; gap: 1rem;
+    }
+    h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+    main p { margin-bottom: 1rem; }
+    .lead { font-size: 1.08rem; }
+
+    .equation {
+      background: var(--paper); border: 1px solid var(--line);
+      padding: 1.1rem 1.4rem; margin: 1.4rem 0; text-align: center;
+      overflow-x: auto; font-size: 1.05rem;
+    }
+    .equation small { display: block; color: var(--muted); font-size: 0.78rem; margin-top: 0.4rem; letter-spacing: 0.04em; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.2rem; }
+    .tag {
+      background: var(--accent-soft); color: var(--accent);
+      padding: 0.35rem 0.9rem; border-radius: 999px; font-size: 0.82rem; font-weight: 500;
+    }
+
+    .news { list-style: none; }
+    .news li {
+      display: grid; grid-template-columns: 92px 1fr; gap: 1rem;
+      padding: 0.75rem 0; border-bottom: 1px dashed var(--line);
+    }
+    .news li:last-child { border-bottom: none; }
+    .date { color: var(--accent); font-weight: 500; font-size: 0.88rem; padding-top: 0.1rem; }
+
+    .pub {
+      background: var(--paper); border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      padding: 1.4rem 1.6rem; margin-bottom: 1rem;
+      transition: box-shadow 0.3s;
+    }
+    .pub:hover { box-shadow: 0 10px 28px -18px rgba(0,0,0,0.3); }
+    .pub-meta { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.4rem; }
+    .pub-title { font-weight: 600; font-size: 1.08rem; line-height: 1.45; }
+    .pub-authors { color: var(--muted); font-size: 0.92rem; margin-top: 0.35rem; }
+    .pub-authors .me { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+    .pub-venue { font-style: italic; font-size: 0.9rem; margin-top: 0.15rem; }
+    .pub-links { display: flex; gap: 0.5rem; margin-top: 0.9rem; flex-wrap: wrap; }
+    .pub-links a, .pub-links button {
+      font-family: var(--sans); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.05em;
+      text-transform: uppercase; padding: 0.22rem 0.75rem; cursor: pointer;
+      border: 1px solid var(--accent); border-radius: 3px; background: none; color: var(--accent);
+    }
+    .pub-links a:hover, .pub-links button:hover, .pub-links button.open { background: var(--accent); color: #fff; text-decoration: none; }
+    .drawer { display: none; margin-top: 1rem; }
+    .drawer.open { display: block; }
+    .abstract { font-size: 0.93rem; color: #3d3731; background: var(--accent-soft); padding: 1rem 1.2rem; border-radius: 4px; }
+    pre.bib {
+      font-size: 0.78rem; background: #2a2521; color: #f3ebe0; padding: 1rem 1.2rem;
+      border-radius: 4px; overflow-x: auto; position: relative; line-height: 1.55;
+    }
+    .copy {
+      position: absolute; top: 0.6rem; right: 0.6rem; font-size: 0.7rem;
+      background: rgba(255,255,255,0.12); color: #f3ebe0; border: none;
+      padding: 0.25rem 0.6rem; border-radius: 3px; cursor: pointer;
+    }
+    .copy:hover { background: rgba(255,255,255,0.25); }
+
+    .timeline { list-style: none; border-left: 2px solid var(--line); padding-left: 1.6rem; }
+    .timeline li { position: relative; margin-bottom: 1.4rem; }
+    .timeline li::before {
+      content: ""; position: absolute; left: calc(-1.6rem - 7px); top: 0.45rem;
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--bg); border: 2px solid var(--accent);
+    }
+    .timeline .what { font-weight: 600; }
+    .timeline .where { color: var(--muted); font-size: 0.92rem; }
+
+    .notes { list-style: none; }
+    .notes li { padding: 0.9rem 0; border-bottom: 1px dashed var(--line); }
+    .notes li:last-child { border-bottom: none; }
+    .note-title { font-weight: 600; color: var(--ink); }
+    .note-title:hover { color: var(--accent); }
+    .note-desc { color: var(--muted); font-size: 0.92rem; margin-top: 0.15rem; }
+    .note-tag {
+      display: inline-block; margin-left: 0.5rem; font-size: 0.7rem; font-weight: 600;
+      letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent);
+      border: 1px solid var(--accent); border-radius: 3px; padding: 0.05rem 0.45rem;
+      vertical-align: middle;
+    }
+
+    .cv-btn {
+      display: inline-flex; align-items: center; gap: 0.6rem; margin-top: 0.4rem;
+      padding: 0.7rem 1.5rem; background: var(--ink); color: var(--bg);
+      font-size: 0.85rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
+      border-radius: 3px; transition: background 0.3s;
+    }
+    .cv-btn:hover { background: var(--accent); text-decoration: none; }
+    .cv-btn svg { width: 17px; height: 17px; }
+
+    footer {
+      text-align: center; color: var(--muted); font-size: 0.82rem;
+      padding: 2.8rem 2rem 2.4rem; border-top: 1px solid var(--line); margin-top: 2rem;
+    }
+    .foot-links {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 0.8rem 2rem;
+      margin-bottom: 1.4rem;
+    }
+    .foot-links a {
+      display: inline-flex; align-items: center; gap: 0.55rem;
+      color: var(--ink); font-size: 0.92rem; font-weight: 500;
+      padding: 0.45rem 1rem; border: 1px solid var(--line); border-radius: 999px;
+      background: var(--paper); transition: border-color 0.25s, color 0.25s;
+    }
+    .foot-links a:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; }
+    .foot-links svg { width: 16px; height: 16px; color: var(--accent); flex-shrink: 0; }
+
+    @media (max-width: 860px) {
+      .wrap { padding-top: 2.5rem; }
+      nav ul { gap: 1rem; }
+      nav ul a { font-size: 0.78rem; }
+    }
+    @media (max-width: 560px) {
+      nav ul { display: none; }
+      .news li { grid-template-columns: 1fr; gap: 0.1rem; }
+    }
+  </style>
 </head>
 <body>
-<main>
-  <h1>Your Name</h1>
-  <p class="tagline">Student of mathematics. Curious about patterns.</p>
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="brand">Shubham Ovhal</a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#notes">Notes</a></li>
+        <li><a href="#cv">CV</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
 
-  <p class="formula">e<sup>iπ</sup> + 1 = 0</p>
+  <div class="wrap">
+    <!-- ============ MAIN ============ -->
+    <main>
+      <section id="about">
+        <h2>About</h2>
+        <p class="lead">I am a PhD student in the <a href="https://www.isibang.ac.in/">Stat-Math Unit</a> at the Indian Statistical Institute, Bangalore, advised by Prof. Mathew Joseph.</p>
+        <p class="lead">I work on Heat Equation with noise and Probability Theory more broadly. But I'm happy to talk about any kind of maths.</p>
+      </section>
 
-  <h2>About</h2>
-  <p>Write two or three sentences about yourself here: what you study, what you build, and what you want to learn next.</p>
+      <section id="research">
+        <h2>Research</h2>
 
-  <h2>Projects</h2>
-  <ul>
-    <li><a href="https://github.com/yourusername/project-one">Project one</a>: one line about what it does.</li>
-    <li><a href="https://github.com/yourusername/project-two">Project two</a>: one line about what it does.</li>
-  </ul>
+        <article class="pub">
+          <div class="pub-meta">Preprint · arXiv Nov 2025</div>
+          <div class="pub-title">Blowup for the multiplicative stochastic heat equation with superlinear drift</div>
+          <div class="pub-authors">Mathew Joseph, <span class="me">Shubham Ovhal</span></div>
+          <div class="pub-venue">arXiv:2511.23403 [math.PR]</div>
+          <div class="pub-links">
+            <button type="button" data-target="abs1">Abstract</button>
+            <a href="https://arxiv.org/abs/2511.23403">arXiv</a>
+            <a href="https://arxiv.org/pdf/2511.23403">PDF</a>
+            <a href="https://arxiv.org/html/2511.23403">HTML</a>
+            <button type="button" data-target="bib1">BibTeX</button>
+          </div>
+          <div class="drawer" id="abs1">
+            <div class="abstract">
+              We consider the stochastic heat equation with multiplicative white noise:
+              $\partial_t u = \partial_x^2 u + b(u) + \sigma(u)\dot W$, both on $[0,1]$ and $\mathbb{R}$.
+              In the case of $[0,1]$ we show that the finite Osgood criterion on $b$ is a necessary and
+              sufficient condition for finite-time blowup, under fairly general conditions on $\sigma$.
+              In the case of $\mathbb{R}$ we show instantaneous explosion when we start with initial profile
+              $u_0 \equiv 1$. Our work introduces a novel approach that not only extends earlier work which
+              dealt with bounded $\sigma$, but also provides an alternate route to proving such results.
+              A key ingredient is a comparison result which shows that the solution on $\mathbb{R}$ stays
+              above the corresponding solution on $[0,1]$ with Dirichlet boundary conditions.
+            </div>
+          </div>
+          <div class="drawer" id="bib1">
+<pre class="bib"><button class="copy" type="button">Copy</button><code>@misc{joseph2025blowup,
+  title         = {Blowup for the multiplicative stochastic heat
+                   equation with superlinear drift},
+  author        = {Joseph, Mathew and Ovhal, Shubham},
+  year          = {2025},
+  eprint        = {2511.23403},
+  archivePrefix = {arXiv},
+  primaryClass  = {math.PR},
+  doi           = {10.48550/arXiv.2511.23403}
+}</code></pre>
+          </div>
+        </article>
 
-  <h2>Contact</h2>
-  <ul>
-    <li><a href="mailto:you@example.com">you@example.com</a></li>
-    <li><a href="https://github.com/yourusername">GitHub</a></li>
-  </ul>
+        <article class="pub">
+          <div class="pub-meta">Journal article · arXiv Jun 2025, published 2026</div>
+          <div class="pub-title">Instantaneous blowup for interacting SDEs with superlinear drift</div>
+          <div class="pub-authors">Mathew Joseph, <span class="me">Shubham Ovhal</span></div>
+          <div class="pub-venue">Electronic Journal of Probability, Vol. 31 (2026), 1–31</div>
+          <div class="pub-links">
+            <button type="button" data-target="abs2">Abstract</button>
+            <a href="https://doi.org/10.1214/26-EJP1499">Journal</a>
+            <a href="https://arxiv.org/abs/2506.21164">arXiv</a>
+            <a href="https://arxiv.org/pdf/2506.21164">PDF</a>
+            <button type="button" data-target="bib2">BibTeX</button>
+          </div>
+          <div class="drawer" id="abs2">
+            <div class="abstract">
+              We consider a system of interacting SDEs on the integer lattice with multiplicative noise
+              and a drift satisfying the finite Osgood's condition. We show instantaneous everywhere
+              blowup for initial profiles decaying slower than
+              $\exp\left(-\sqrt{\big|\log|x|\big|}\right)$. We employ the splitting-up method to compare
+              the interacting system to a one-dimensional SDE which blows up.
+            </div>
+          </div>
+          <div class="drawer" id="bib2">
+<pre class="bib"><button class="copy" type="button">Copy</button><code>@article{joseph2026instantaneous,
+  title   = {Instantaneous blowup for interacting {SDE}s
+             with superlinear drift},
+  author  = {Joseph, Mathew and Ovhal, Shubham},
+  journal = {Electronic Journal of Probability},
+  volume  = {31},
+  pages   = {1--31},
+  year    = {2026},
+  doi     = {10.1214/26-EJP1499}
+}</code></pre>
+          </div>
+        </article>
+        <!-- Copy the whole <article class="pub"> ... </article> block for each new paper,
+             and give its Abstract/BibTeX drawers new ids (abs3, bib3, ...). -->
+      </section>
 
-  <footer>&copy; 2026 Your Name</footer>
-</main>
+      <section id="notes">
+        <h2>Notes and Other Stuff</h2>
+        <ul class="notes">
+          <!-- One <li> per note. Upload each PDF to the repo (e.g. in a notes/ folder) and link it. -->
+          <li>
+            <a class="note-title" href="notes/your-note.pdf" target="_blank" rel="noopener">Title of your notes</a><span class="note-tag">PDF</span>
+            <div class="note-desc">One line on what these notes cover — a course, a reading seminar, a topic.</div>
+          </li>
+        </ul>
+      </section>
+
+      <section id="cv">
+        <h2>Curriculum Vitae</h2>
+        <!-- Upload your CV to the repo as cv.pdf (same folder as this file) -->
+        <a href="cv.pdf" class="cv-btn" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15l3 3 3-3"/></svg>
+          View (PDF)</a>
+      </section>
+
+      <section id="contact">
+        <h2>Contact</h2>
+        <p>
+          <strong>Email:</strong> <a href="mailto:rs_math2104@isibang.ac.in">rs_math2104@isibang.ac.in</a><br />
+          <strong>Address:</strong> Stat-Math Unit, Indian Statistical Institute, 8th Mile Mysore Road, Bangalore 560059, India
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <div class="foot-links">
+      <a href="mailto:rs_math2104@isibang.ac.in">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        rs_math2104@isibang.ac.in</a>
+      <a href="https://arxiv.org/search/?searchtype=author&amp;query=Ovhal%2C+Shubham">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>
+        arXiv</a>
+      <a href="https://github.com/made-in-heaven">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>
+        GitHub</a>
+    </div>
+    © <span id="year"></span> Shubham Ovhal · Last updated December 2026
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Abstract / BibTeX toggles
+    document.querySelectorAll(".pub-links button[data-target]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const pub = btn.closest(".pub");
+        const target = document.getElementById(btn.dataset.target);
+        const opening = !target.classList.contains("open");
+        pub.querySelectorAll(".drawer").forEach(d => d.classList.remove("open"));
+        pub.querySelectorAll(".pub-links button").forEach(b => b.classList.remove("open"));
+        if (opening) { target.classList.add("open"); btn.classList.add("open"); }
+      });
+    });
+
+    // Copy BibTeX
+    document.querySelectorAll(".copy").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const text = btn.nextElementSibling.innerText;
+        navigator.clipboard.writeText(text).then(() => {
+          btn.textContent = "Copied!";
+          setTimeout(() => (btn.textContent = "Copy"), 1500);
+        });
+      });
+    });
+
+    // Highlight the current section in the nav
+    const links = document.querySelectorAll("nav ul a");
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          links.forEach(l => l.classList.toggle("active", l.getAttribute("href") === "#" + e.target.id));
+        }
+      });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    links.forEach(a => { const s = document.querySelector(a.getAttribute("href")); if (s) io.observe(s); });
+  </script>
 </body>
 </html>
